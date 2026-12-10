@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in · {{SCHOOL_NAME}} Staff Assistants</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://accounts.google.com/gsi/client" async></script>
+  <script src="/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card" id="login" data-client-id="{{CLIENT_ID}}" data-reason="{{REASON}}">
+    <h1>{{SCHOOL_NAME}}</h1>
+    <p class="subtitle">Staff Assistants</p>
+    <p>Sign in with the Google account listed for you in the staff access list.</p>
+    <div id="google-button"></div>
+    <p id="message" class="message" role="alert"></p>
+  </main>
+</body>
+</html>
