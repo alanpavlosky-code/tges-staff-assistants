@@ -73,6 +73,9 @@ test('signed-out visitors are sent to sign in and the API refuses them', async (
     assert.equal(page.headers.get('location'), '/login');
     const api = await fetch(`${base}/api/me`);
     assert.equal(api.status, 401);
+    const privacy = await fetch(`${base}/privacy`);
+    assert.equal(privacy.status, 200);
+    assert.ok((await privacy.text()).includes('Test School'));
     const login = await fetch(`${base}/login`);
     assert.equal(login.status, 200);
     assert.ok((await login.text()).includes('client-id'));

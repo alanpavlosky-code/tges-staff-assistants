@@ -81,6 +81,11 @@ export function createApp({ config, staffAccess, docStore, assistantClient, repl
   app.get('/styles.css', (req, res) => res.sendFile(path.join(publicDir, 'styles.css')));
   app.get('/login.js', (req, res) => res.sendFile(path.join(publicDir, 'login.js')));
 
+  const privacyPage = fs
+    .readFileSync(path.join(publicDir, 'privacy.html'), 'utf8')
+    .replaceAll('{{SCHOOL_NAME}}', escapeHtml(config.schoolName));
+  app.get('/privacy', (req, res) => res.type('html').send(privacyPage));
+
   const loginTemplate = fs.readFileSync(path.join(publicDir, 'login.html'), 'utf8');
   app.get('/login', (req, res) => {
     const reason = req.query.reason === 'inactive' ? 'inactive' : req.query.reason === 'expired' ? 'expired' : '';
