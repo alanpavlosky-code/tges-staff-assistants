@@ -43,7 +43,7 @@ This is the account the app uses to read the Sheet and the folders. Staff never 
 1. Search for **Google Auth Platform** (it may be called "OAuth consent screen"). Click **Get started**.
 2. App name: `TGES Staff Assistants`. Support email: yours. Click **Next**.
 3. Audience: choose **External** (the school doesn't use Google Workspace, so Internal isn't available). Click **Next**, add your email as contact, agree, and **Create**.
-4. Go to **Audience** and click **Publish app**, then confirm. This lets any staff member's Google account use the sign-in button. The Staff Access Sheet still decides who actually gets in.
+4. Go to **Audience** → **Test users** → **Add users** and add your own Google address so you can test. Opening sign-in to all staff comes in Part 9, once the app has a web address.
 5. Go to **Clients** → **Create client**. Application type: **Web application**. Name: `Staff Assistants web`.
 6. Leave "Authorized JavaScript origins" empty for now. You'll add the app's web address in Part 8. Click **Create**.
 7. Copy the **Client ID** (ends in `apps.googleusercontent.com`). You don't need the client secret.
