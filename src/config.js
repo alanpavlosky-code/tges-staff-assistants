@@ -55,7 +55,7 @@ export function loadConfig() {
     accessCacheSeconds: Number(optional('ACCESS_CACHE_SECONDS', '60')),
     docsRefreshMinutes: Number(optional('DOCS_REFRESH_MINUTES', '5')),
     sessionHours: Number(optional('SESSION_HOURS', '12')),
-    defaultModel: optional('CLAUDE_MODEL', 'claude-opus-5-5'),
+    defaultModel: optional('CLAUDE_MODEL', 'claude-sonnet-5-5'),
     effort: optional('CLAUDE_EFFORT', 'medium'),
     maxCopiedWords: Number(optional('MAX_COPIED_WORDS', '25')),
     messagesPerHour: Number(optional('MESSAGES_PER_HOUR', '60')),

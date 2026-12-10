@@ -114,4 +114,4 @@ Do this for each assistant: Parent Messages, Newsletter, Behavior Documentation,
 - **New or departing staff:** edit the Sheet. Changes take effect within a minute.
 - **Updating an assistant:** edit its Instructions document or add or remove files in its folder. Changes are picked up within 5 minutes.
 - **Checking activity:** Cloud Run → `staff-assistants` → **Logs**. Look for `sign_in_denied`, `access_denied`, and `"blocked":true` (replies that were stopped because they copied a document).
-- **Switching AI model:** in the Cloud Run service, edit and deploy a new revision with the variable `CLAUDE_MODEL` set to `claude-sonnet-5-5` (cheaper) or `claude-opus-5-5` (default). To change one assistant only, use for example `MODEL_NEWSLETTER`.
+- **Switching AI model:** in the Cloud Run service, edit and deploy a new revision with the variable `CLAUDE_MODEL` set to `claude-opus-5-5` (higher quality, about twice the price) or `claude-sonnet-5-5` (the default). To change one assistant only, use for example `MODEL_NEWSLETTER`.
