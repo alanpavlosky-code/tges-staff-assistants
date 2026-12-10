@@ -36,14 +36,21 @@
     div.className = `message ${role}`;
     div.textContent = text; // textContent, never innerHTML: replies are shown as plain text
     messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
     return div;
+  }
+
+  // Bring a message into view. Works whether the page or the message list is
+  // the thing that scrolls (it differs between computers and phones).
+  function reveal(div, where) {
+    div.scrollIntoView({ block: where, behavior: 'smooth' });
   }
 
   function renderConversation() {
     messages.innerHTML = '';
     const convo = state.conversations[state.current.id];
-    for (const m of convo.turns) addMessage(m.role, m.text);
+    let last = null;
+    for (const m of convo.turns) last = addMessage(m.role, m.text);
+    if (last) reveal(last, 'end');
     copyLast.hidden = !convo.turns.some((t) => t.role === 'assistant');
   }
 
@@ -72,15 +79,26 @@
     input.value = '';
     send.disabled = true;
     const thinking = addMessage('assistant pending', 'Thinking…');
+    reveal(thinking, 'end');
     try {
       const data = await api('/api/chat', { assistantId: a.id, conversationId: convo.id, message: text });
       convo.id = data.conversationId;
       convo.turns.push({ role: 'assistant', text: data.reply });
       state.lastReply = data.reply;
-      if (state.current.id === a.id) renderConversation();
+      // Turn the "Thinking…" bubble into the reply in place, instead of
+      // redrawing the whole conversation (redrawing made the page jump to the top).
+      if (state.current.id === a.id && thinking.isConnected) {
+        thinking.className = 'message assistant';
+        thinking.textContent = data.reply;
+        copyLast.hidden = false;
+        reveal(thinking, 'start'); // show the start of the reply so it reads top-down
+      } else if (state.current.id === a.id) {
+        renderConversation();
+      }
     } catch (err) {
       thinking.className = 'message error';
       thinking.textContent = errors[err.message] || 'Something went wrong. Please try again.';
+      reveal(thinking, 'end');
       convo.turns.pop();
     } finally {
       send.disabled = false;
