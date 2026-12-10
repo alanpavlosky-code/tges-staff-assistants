@@ -116,6 +116,7 @@ Google won't let the sign-in screen be "published" from a `run.app` address, bec
 1. Open **Google Auth Platform** → **Audience** → **Test users** → **Add users**.
 2. Paste each staff member's Google address (the same address as in the Staff Access Sheet). You can paste several at once, one per line. Click **Save**.
 3. Leave the Branding home page and privacy policy fields empty.
+4. Tell staff: the first time they sign in, Google may show a "Google hasn't verified this app" screen. That's expected for a private school tool. They click **Continue**.
 
 **Both lists matter.** A test user who isn't marked Yes in the Sheet is turned away by the app. Someone marked Yes in the Sheet who isn't a test user is stopped by Google before they reach the app. So:
 
